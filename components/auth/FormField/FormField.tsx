@@ -9,6 +9,7 @@ type FormFieldProps = {
   name: string;
   label: string;
   type?: 'text' | 'email' | 'password' | 'tel' | 'url' | 'date';
+  successMessage?: string;
 } & Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'name' | 'type' | 'onChange' | 'onBlur'
@@ -18,6 +19,7 @@ export default function FormField({
   name,
   label,
   type = 'text',
+  successMessage,
   ...inputProps
 }: FormFieldProps) {
   const { control, formState, getFieldState, register } = useFormContext();
@@ -31,7 +33,13 @@ export default function FormField({
     (isTouched || formState.isSubmitted) && !hasError && Boolean(value);
 
   const inputType = isPassword && isPasswordVisible ? 'text' : type;
-  const showStatusIcon = !isPassword && type !== 'date';
+  const showErrorIcon = hasError && !isPassword && type !== 'date';
+  const showValidIcon = isValid && type !== 'date';
+  const message = hasError
+    ? error?.message
+    : isValid
+      ? successMessage
+      : undefined;
 
   return (
     <div className={styles.field}>
@@ -42,7 +50,7 @@ export default function FormField({
       <div
         className={`${styles.control} ${
           hasError ? styles.error : ''
-        } ${isValid ? styles.valid : ''}`}
+        } ${isValid ? styles.valid : ''} ${isPassword ? styles.password : ''}`}
       >
         <input
           {...inputProps}
@@ -51,7 +59,7 @@ export default function FormField({
           type={inputType}
           className={styles.input}
           aria-invalid={hasError}
-          aria-describedby={hasError ? `${name}-error` : undefined}
+          aria-describedby={message ? `${name}-message` : undefined}
         />
 
         {isPassword && (
@@ -71,7 +79,7 @@ export default function FormField({
           </button>
         )}
 
-        {showStatusIcon && hasError && (
+        {showErrorIcon && (
           <Icon
             name="x"
             className={`${styles.statusIcon} ${styles.errorIcon}`}
@@ -80,7 +88,7 @@ export default function FormField({
           />
         )}
 
-        {showStatusIcon && isValid && (
+        {showValidIcon && (
           <Icon
             name="check"
             className={`${styles.statusIcon} ${styles.validIcon}`}
@@ -90,9 +98,12 @@ export default function FormField({
         )}
       </div>
 
-      {hasError && (
-        <p id={`${name}-error`} className={styles.message}>
-          {error?.message}
+      {message && (
+        <p
+          id={`${name}-message`}
+          className={`${styles.message} ${hasError ? '' : styles.success}`}
+        >
+          {message}
         </p>
       )}
     </div>

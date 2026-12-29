@@ -72,7 +72,9 @@ export default function FriendsItem({ friend }: FriendsItemProps) {
                   {friend.address}
                 </a>
               ) : (
-                <span className={styles.value}>{friend.address || '—'}</span>
+                <span className={styles.value}>
+                  {friend.address || 'website only'}
+                </span>
               )}
             </p>
 
@@ -87,7 +89,7 @@ export default function FriendsItem({ friend }: FriendsItemProps) {
                   {friend.phone}
                 </a>
               ) : (
-                <span className={styles.value}>—</span>
+                <span className={styles.value}>email only</span>
               )}
             </p>
           </address>

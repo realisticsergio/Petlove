@@ -16,17 +16,21 @@ export default function UserNav({
   onLogout,
   onNavigate,
 }: UserNavProps) {
+  const userBar = <UserBar variant={variant} onNavigate={onNavigate} />;
+
   return (
     <div
       className={`${styles.userNav} ${styles[variant]} ${
         mobile ? styles.mobile : ''
       }`}
     >
-      <UserBar variant={variant} onNavigate={onNavigate} />
+      {mobile && userBar}
 
       <button type="button" className={styles.logout} onClick={onLogout}>
         Log Out
       </button>
+
+      {!mobile && userBar}
     </div>
   );
 }

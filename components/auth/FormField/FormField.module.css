@@ -39,6 +39,10 @@
   opacity: 1;
 }
 
+.password .input {
+  padding-right: 72px;
+}
+
 .passwordButton {
   position: absolute;
   top: 50%;
@@ -57,12 +61,17 @@
 .passwordButton:focus-visible {
   color: var(--color-primary);
 }
+
 .statusIcon {
   position: absolute;
   top: 50%;
   right: 14px;
   pointer-events: none;
   transform: translateY(-50%);
+}
+
+.password .statusIcon {
+  right: 44px;
 }
 
 .errorIcon {
@@ -72,6 +81,7 @@
 .validIcon {
   color: var(--color-success);
 }
+
 .message {
   margin-top: 4px;
   padding-left: 14px;
@@ -79,6 +89,10 @@
   font-size: 10px;
   font-weight: 500;
   line-height: 1.2;
+}
+
+.message.success {
+  color: var(--color-success);
 }
 
 @media screen and (min-width: 768px) {
@@ -92,5 +106,9 @@
   .passwordButton,
   .statusIcon {
     right: 16px;
+  }
+
+  .password .statusIcon {
+    right: 46px;
   }
 }

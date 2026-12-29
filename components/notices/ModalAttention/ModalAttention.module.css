@@ -11,8 +11,9 @@
   justify-content: center;
   margin: 0 auto 20px;
   border-radius: 50%;
-  color: var(--color-primary);
   background-color: var(--color-primary-light);
+  font-size: 44px;
+  line-height: 1;
 }
 
 .title {

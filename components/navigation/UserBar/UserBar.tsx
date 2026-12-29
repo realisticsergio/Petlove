@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import Icon from '@/components/common/Icon/Icon';
 import { useAppSelector } from '@/redux/hooks';
 import styles from './UserBar.module.css';
 
@@ -38,9 +39,7 @@ export default function UserBar({
             onError={() => setImageError(true)}
           />
         ) : (
-          <span className={styles.fallback} aria-hidden="true">
-            {name.charAt(0).toUpperCase()}
-          </span>
+          <Icon name="user-round" />
         )}
       </span>
 

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import NoticesItem from '@/components/notices/NoticesItem/NoticesItem';
 import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
@@ -73,11 +74,18 @@ export default function MyNotices() {
           </ul>
         ) : (
           <div className={styles.empty}>
-            <p>
-              {activeTab === 'favorites'
-                ? 'You have not added any favorite notices yet.'
-                : 'You have not viewed any notices yet.'}
-            </p>
+            {activeTab === 'favorites' ? (
+              <p>
+                Oops, looks like there aren&apos;t any furries on our adorable
+                page yet. Do not worry! View your pets on the{' '}
+                <Link className={styles.emptyLink} href="/notices">
+                  &quot;find your favorite pet&quot;
+                </Link>{' '}
+                page and add them to your favorites.
+              </p>
+            ) : (
+              <p>You have not viewed any notices yet.</p>
+            )}
           </div>
         )}
       </section>

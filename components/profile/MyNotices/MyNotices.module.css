@@ -45,6 +45,16 @@
   text-align: center;
 }
 
+.emptyLink {
+  color: var(--color-primary);
+  transition: color var(--transition);
+}
+
+.emptyLink:hover,
+.emptyLink:focus-visible {
+  color: var(--color-primary-hover);
+}
+
 @media screen and (min-width: 768px) {
   .tabs {
     margin-bottom: 32px;

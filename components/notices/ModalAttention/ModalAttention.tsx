@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Icon from '@/components/common/Icon/Icon';
 import Modal from '@/components/common/Modal/Modal';
 import styles from './ModalAttention.module.css';
 
@@ -18,14 +17,16 @@ export default function ModalAttention({
     <Modal isOpen={isOpen} onClose={onClose} ariaLabel="Authorization required">
       <div className={styles.wrapper}>
         <div className={styles.icon} aria-hidden="true">
-          <Icon name="paw-print" size={44} strokeWidth={1.5} />
+          🐶
         </div>
 
         <h2 className={styles.title}>Attention</h2>
 
         <p className={styles.text}>
           We would like to remind you that certain functionality is available
-          only to authorized users.
+          only to authorized users. If you have an account, please log in with
+          your credentials. If you do not already have an account, you must
+          register to access these features.
         </p>
 
         <div className={styles.actions}>

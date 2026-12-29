@@ -23,6 +23,7 @@ export type IconName =
   | 'star'
   | 'trash-2'
   | 'upload'
+  | 'user-round'
   | 'venus'
   | 'venus-and-mars'
   | 'x';

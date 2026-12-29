@@ -99,6 +99,10 @@
     <circle cx="12" cy="11" r="4" />
     <circle cx="12" cy="12" r="10" />
   </symbol>
+  <symbol id="icon-user-round" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="5" />
+    <path d="M20 21a8 8 0 0 0-16 0" />
+  </symbol>
   <symbol id="icon-plus" viewBox="0 0 24 24">
     <path d="M5 12h14" />
     <path d="M12 5v14" />

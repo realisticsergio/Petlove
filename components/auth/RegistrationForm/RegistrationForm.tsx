@@ -88,6 +88,7 @@ export default function RegistrationForm() {
             type="password"
             placeholder="Password"
             autoComplete="new-password"
+            successMessage="Password is secure"
           />
 
           <FormField
