@@ -10,6 +10,10 @@
   --color-border: rgba(38, 38, 38, 0.15);
   --color-error: #ef2447;
   --color-success: #08aa83;
+  --color-female: #f43f5e;
+  --color-female-light: rgba(244, 63, 94, 0.1);
+  --color-male: #54adff;
+  --color-male-light: rgba(84, 173, 255, 0.1);
 
   --radius-small: 8px;
   --radius-medium: 15px;

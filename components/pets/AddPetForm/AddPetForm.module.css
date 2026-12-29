@@ -34,6 +34,7 @@
 
 .sexOptions {
   display: flex;
+  align-items: center;
   gap: 8px;
 }
 
@@ -44,8 +45,6 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: var(--color-text-secondary);
-  background-color: var(--color-background);
   cursor: pointer;
   transition:
     color var(--transition),
@@ -53,19 +52,115 @@
     transform var(--transition);
 }
 
-.sexOption:hover {
+.sexOption:has(input[value='female']) {
+  color: var(--color-female);
+  background-color: var(--color-female-light);
+}
+
+.sexOption:has(input[value='male']) {
+  color: var(--color-male);
+  background-color: var(--color-male-light);
+}
+
+.sexOption:has(input[value='multiple']) {
   color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.sexOption:hover {
   transform: translateY(-1px);
 }
 
 .sexOption:has(input:focus-visible) {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-text);
   outline-offset: 2px;
 }
 
-.selectedSex {
+.sexOption.selectedSex:has(input[value='female']) {
+  color: var(--color-surface);
+  background-color: var(--color-female);
+}
+
+.sexOption.selectedSex:has(input[value='male']) {
+  color: var(--color-surface);
+  background-color: var(--color-male);
+}
+
+.sexOption.selectedSex:has(input[value='multiple']) {
   color: var(--color-surface);
   background-color: var(--color-primary);
+}
+
+.photoPreview {
+  position: relative;
+  display: flex;
+  width: 86px;
+  height: 86px;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  overflow: hidden;
+  border-radius: 50%;
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.previewIcon {
+  position: absolute;
+}
+
+.previewImage {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+
+.photoControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 126px;
+  align-items: start;
+  gap: 8px;
+}
+
+.photoControls input {
+  height: 42px;
+  padding-block: 11px;
+  font-size: 14px;
+}
+
+.uploadButton {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 12px;
+  border-radius: var(--radius-round);
+  background-color: var(--color-primary-light);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    color var(--transition),
+    background-color var(--transition);
+}
+
+.uploadButton svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.uploadButton:hover,
+.uploadButton:focus-visible {
+  color: var(--color-surface);
+  background-color: var(--color-primary);
+}
+
+.uploadButton:hover svg,
+.uploadButton:focus-visible svg {
+  color: var(--color-surface);
 }
 
 .fields {
@@ -76,44 +171,124 @@
 
 .row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
+}
+
+.dateField {
+  position: relative;
+}
+
+.emptyDate input {
+  color: transparent;
+}
+
+.emptyDate input::-webkit-datetime-edit,
+.emptyDate input::-webkit-datetime-edit-fields-wrapper {
+  visibility: hidden;
+}
+
+.datePlaceholder {
+  position: absolute;
+  top: 21px;
+  left: 14px;
+  z-index: 1;
+  color: var(--color-text-secondary);
+  line-height: 1;
+  pointer-events: none;
+  transform: translateY(-50%);
 }
 
 .selectField {
   position: relative;
 }
 
-.select {
-  width: 100%;
-  height: 42px;
-  padding: 0 38px 0 14px;
+.speciesSelect :global(.species__control) {
+  min-height: 42px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-round);
-  outline: none;
   background-color: transparent;
-  text-transform: capitalize;
+  box-shadow: none;
   cursor: pointer;
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition);
+  transition: border-color var(--transition);
 }
 
-.select:hover,
-.select:focus {
+.speciesSelect :global(.species__control:hover),
+.speciesSelect :global(.species__control--is-focused) {
   border-color: var(--color-primary);
 }
 
-.select:focus {
-  box-shadow: 0 0 0 3px rgba(246, 184, 61, 0.15);
+.invalidSelect :global(.species__control),
+.invalidSelect :global(.species__control:hover) {
+  border-color: var(--color-error);
 }
 
-.select:disabled {
+.speciesSelect :global(.species__control--is-disabled) {
+  background-color: transparent;
   cursor: wait;
   opacity: 0.6;
 }
 
-.select.invalid {
-  border-color: var(--color-error);
+.speciesSelect :global(.species__value-container) {
+  padding-inline: 14px 4px;
+}
+
+.speciesSelect :global(.species__placeholder),
+.speciesSelect :global(.species__single-value) {
+  margin: 0;
+  color: var(--color-text);
+  text-transform: capitalize;
+}
+
+.speciesSelect :global(.species__input-container) {
+  margin: 0;
+  padding: 0;
+}
+
+.speciesSelect :global(.species__indicator-separator) {
+  display: none;
+}
+
+.speciesSelect :global(.species__dropdown-indicator) {
+  padding: 8px 12px 8px 4px;
+  color: var(--color-text);
+}
+
+.speciesSelect :global(.species__dropdown-indicator:hover) {
+  color: var(--color-primary);
+}
+
+.speciesSelect :global(.species__menu) {
+  z-index: 10;
+  margin-block: 4px 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.speciesSelect :global(.species__menu-list) {
+  max-height: 132px;
+  padding-block: 6px;
+}
+
+.speciesSelect :global(.species__option) {
+  padding: 5px 14px;
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.speciesSelect :global(.species__option--is-focused) {
+  color: var(--color-text);
+  background-color: var(--color-primary-light);
+}
+
+.speciesSelect :global(.species__option--is-selected) {
+  color: var(--color-surface);
+  background-color: var(--color-primary);
 }
 
 .error {
@@ -171,6 +346,7 @@
   .form {
     max-width: 654px;
     padding: 40px 136px;
+    border-radius: 60px;
   }
 
   .heading {
@@ -187,14 +363,22 @@
   }
 
   .row {
-    grid-template-columns: 1fr 1fr;
     gap: 12px;
   }
 
-  .select {
-    height: 52px;
-    padding-inline: 16px 40px;
+  .datePlaceholder {
+    top: 26px;
+    left: 16px;
     font-size: 16px;
+  }
+
+  .speciesSelect :global(.species__control) {
+    min-height: 52px;
+    font-size: 16px;
+  }
+
+  .speciesSelect :global(.species__value-container) {
+    padding-left: 16px;
   }
 
   .actions {

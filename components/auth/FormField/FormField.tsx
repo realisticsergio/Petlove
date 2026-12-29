@@ -1,6 +1,6 @@
 'use client';
 
-import { Eye, EyeOff } from 'lucide-react';
+import { Check, Eye, EyeOff, X } from 'lucide-react';
 import { useField } from 'formik';
 import { useState, type InputHTMLAttributes } from 'react';
 import styles from './FormField.module.css';
@@ -25,6 +25,7 @@ export default function FormField({
   const isValid = meta.touched && !meta.error && Boolean(field.value);
 
   const inputType = isPassword && isPasswordVisible ? 'text' : type;
+  const showStatusIcon = !isPassword && type !== 'date';
 
   return (
     <div className={styles.field}>
@@ -62,6 +63,23 @@ export default function FormField({
               <EyeOff size={22} strokeWidth={1.5} aria-hidden="true" />
             )}
           </button>
+        )}
+        {showStatusIcon && hasError && (
+          <X
+            className={`${styles.statusIcon} ${styles.errorIcon}`}
+            size={18}
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+        )}
+
+        {showStatusIcon && isValid && (
+          <Check
+            className={`${styles.statusIcon} ${styles.validIcon}`}
+            size={18}
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
         )}
       </div>
 
