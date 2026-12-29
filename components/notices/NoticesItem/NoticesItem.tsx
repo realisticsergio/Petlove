@@ -1,4 +1,4 @@
-import { Heart, Star, Trash2 } from 'lucide-react';
+import Icon from '@/components/common/Icon/Icon';
 import type { Notice } from '@/types/notices';
 import { formatBirthday } from '@/utils/formatDate';
 import styles from './NoticesItem.module.css';
@@ -48,12 +48,7 @@ export default function NoticesItem({
         <h3 className={styles.title}>{notice.title}</h3>
 
         <div className={styles.popularity}>
-          <Star
-            size={16}
-            fill="currentColor"
-            strokeWidth={1.5}
-            aria-hidden="true"
-          />
+          <Icon name="star" size={16} fill="currentColor" strokeWidth={1.5} />
           <span>{notice.popularity}</span>
         </div>
       </div>
@@ -106,13 +101,13 @@ export default function NoticesItem({
             onClick={onAction}
           >
             {action === 'remove' ? (
-              <Trash2 size={18} strokeWidth={1.8} aria-hidden="true" />
+              <Icon name="trash-2" size={18} strokeWidth={1.8} />
             ) : (
-              <Heart
+              <Icon
+                name="heart"
                 size={18}
                 fill={isFavorite ? 'currentColor' : 'none'}
                 strokeWidth={1.8}
-                aria-hidden="true"
               />
             )}
           </button>

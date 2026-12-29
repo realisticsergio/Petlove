@@ -1,8 +1,8 @@
 'use client';
 
-import { Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
+import Icon from '@/components/common/Icon/Icon';
 import Loader from '@/components/common/Loader/Loader';
 import Modal from '@/components/common/Modal/Modal';
 import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
@@ -113,7 +113,8 @@ export default function ModalNotice({
               <h2 className={styles.title}>{notice.title}</h2>
 
               <div className={styles.popularity}>
-                <Star
+                <Icon
+                  name="star"
                   size={18}
                   fill="currentColor"
                   strokeWidth={1.5}

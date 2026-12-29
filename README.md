@@ -37,11 +37,11 @@ The application provides pet-related news, partner organizations, searchable not
 - Redux Toolkit
 - React Redux
 - Axios
-- Formik
+- React Hook Form
 - Yup
 - React Select
 - React Hot Toast
-- Lucide React
+- SVG sprite with Lucide icons
 - CSS Modules
 - ESLint
 - Prettier

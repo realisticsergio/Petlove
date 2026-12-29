@@ -1,15 +1,18 @@
 'use client';
 
-import { Check, Eye, EyeOff, X } from 'lucide-react';
-import { useField } from 'formik';
 import { useState, type InputHTMLAttributes } from 'react';
+import { useFormContext, useWatch } from 'react-hook-form';
+import Icon from '@/components/common/Icon/Icon';
 import styles from './FormField.module.css';
 
 type FormFieldProps = {
   name: string;
   label: string;
   type?: 'text' | 'email' | 'password' | 'tel' | 'url' | 'date';
-} & Omit<InputHTMLAttributes<HTMLInputElement>, 'name' | 'type'>;
+} & Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  'name' | 'type' | 'onChange' | 'onBlur'
+>;
 
 export default function FormField({
   name,
@@ -17,12 +20,15 @@ export default function FormField({
   type = 'text',
   ...inputProps
 }: FormFieldProps) {
-  const [field, meta] = useField<string>(name);
+  const { control, formState, getFieldState, register } = useFormContext();
+  const value: unknown = useWatch({ control, name });
+  const { error, isTouched } = getFieldState(name, formState);
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   const isPassword = type === 'password';
-  const hasError = meta.touched && Boolean(meta.error);
-  const isValid = meta.touched && !meta.error && Boolean(field.value);
+  const hasError = Boolean(error);
+  const isValid =
+    (isTouched || formState.isSubmitted) && !hasError && Boolean(value);
 
   const inputType = isPassword && isPasswordVisible ? 'text' : type;
   const showStatusIcon = !isPassword && type !== 'date';
@@ -40,7 +46,7 @@ export default function FormField({
       >
         <input
           {...inputProps}
-          {...field}
+          {...register(name)}
           id={name}
           type={inputType}
           className={styles.input}
@@ -55,37 +61,38 @@ export default function FormField({
             aria-label={
               isPasswordVisible ? 'Приховати пароль' : 'Показати пароль'
             }
-            onClick={() => setIsPasswordVisible((value) => !value)}
+            onClick={() => setIsPasswordVisible((current) => !current)}
           >
-            {isPasswordVisible ? (
-              <Eye size={22} strokeWidth={1.5} aria-hidden="true" />
-            ) : (
-              <EyeOff size={22} strokeWidth={1.5} aria-hidden="true" />
-            )}
+            <Icon
+              name={isPasswordVisible ? 'eye' : 'eye-off'}
+              size={22}
+              strokeWidth={1.5}
+            />
           </button>
         )}
+
         {showStatusIcon && hasError && (
-          <X
+          <Icon
+            name="x"
             className={`${styles.statusIcon} ${styles.errorIcon}`}
             size={18}
             strokeWidth={1.5}
-            aria-hidden="true"
           />
         )}
 
         {showStatusIcon && isValid && (
-          <Check
+          <Icon
+            name="check"
             className={`${styles.statusIcon} ${styles.validIcon}`}
             size={18}
             strokeWidth={1.5}
-            aria-hidden="true"
           />
         )}
       </div>
 
       {hasError && (
         <p id={`${name}-error`} className={styles.message}>
-          {meta.error}
+          {error?.message}
         </p>
       )}
     </div>

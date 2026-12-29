@@ -1,8 +1,8 @@
 'use client';
 
-import { Menu } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import Icon from '@/components/common/Icon/Icon';
 import Logo from '@/components/common/Logo/Logo';
 import ModalApproveAction from '@/components/common/ModalApproveAction/ModalApproveAction';
 import MobileMenu from '@/components/layout/MobileMenu/MobileMenu';
@@ -56,7 +56,7 @@ export default function Header() {
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen(true)}
           >
-            <Menu size={32} strokeWidth={2} aria-hidden="true" />
+            <Icon name="menu" size={32} strokeWidth={2} />
           </button>
         </div>
       </header>

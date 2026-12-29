@@ -1,9 +1,9 @@
 'use client';
 
-import { RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import AsyncSelect from 'react-select/async';
 import toast from 'react-hot-toast';
+import Icon from '@/components/common/Icon/Icon';
 import SearchField from '@/components/common/SearchField/SearchField';
 import { fetchCities } from '@/services/cities';
 import {
@@ -230,7 +230,7 @@ export default function NoticesFilters({
         </div>
 
         <button type="button" className={styles.reset} onClick={handleReset}>
-          <RotateCcw size={16} strokeWidth={1.8} aria-hidden="true" />
+          <Icon name="rotate-ccw" size={16} strokeWidth={1.8} />
           <span>Reset</span>
         </button>
       </div>

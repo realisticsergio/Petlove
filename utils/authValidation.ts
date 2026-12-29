@@ -2,13 +2,14 @@ import * as Yup from 'yup';
 
 const emailPattern = /^[\w-]+(\.[\w-]+)*@([\w-]+\.)+[a-zA-Z]{2,7}$/;
 
+// The first failed rule is shown, so required() goes before the format rules.
 const emailSchema = Yup.string()
-  .matches(emailPattern, 'Enter a valid Email')
-  .required('Email is required');
+  .required('Email is required')
+  .matches(emailPattern, 'Enter a valid Email');
 
 const passwordSchema = Yup.string()
-  .min(7, 'Password must contain at least 7 characters')
-  .required('Password is required');
+  .required('Password is required')
+  .min(7, 'Password must contain at least 7 characters');
 
 export const loginValidationSchema = Yup.object({
   email: emailSchema,
@@ -23,12 +24,11 @@ export const registrationValidationSchema = Yup.object({
   password: passwordSchema,
 
   confirmPassword: Yup.string()
-    .oneOf([Yup.ref('password')], 'Passwords must match')
-    .required('Please confirm your password'),
+    .required('Please confirm your password')
+    .oneOf([Yup.ref('password')], 'Passwords must match'),
 });
 
-const avatarPattern =
-  /^https?:\/\/.*\.(?:png|jpg|jpeg|gif|bmp|webp)(?:\?.*)?$/i;
+const avatarPattern = /^https?:\/\/.*\.(?:png|jpg|jpeg|gif|bmp|webp)$/;
 
 const phonePattern = /^\+38\d{10}$/;
 

@@ -1,7 +1,7 @@
 'use client';
 
-import { PawPrint } from 'lucide-react';
 import Link from 'next/link';
+import Icon from '@/components/common/Icon/Icon';
 import Modal from '@/components/common/Modal/Modal';
 import styles from './ModalAttention.module.css';
 
@@ -18,7 +18,7 @@ export default function ModalAttention({
     <Modal isOpen={isOpen} onClose={onClose} ariaLabel="Authorization required">
       <div className={styles.wrapper}>
         <div className={styles.icon} aria-hidden="true">
-          <PawPrint size={44} strokeWidth={1.5} />
+          <Icon name="paw-print" size={44} strokeWidth={1.5} />
         </div>
 
         <h2 className={styles.title}>Attention</h2>

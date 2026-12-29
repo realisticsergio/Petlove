@@ -1,7 +1,7 @@
 'use client';
 
-import { Plus } from 'lucide-react';
 import Link from 'next/link';
+import Icon from '@/components/common/Icon/Icon';
 import PetsList from '@/components/profile/PetsList/PetsList';
 import { useAppSelector } from '@/redux/hooks';
 import styles from './PetsBlock.module.css';
@@ -20,7 +20,7 @@ export default function PetsBlock() {
           <span>Add pet</span>
 
           <span className={styles.addIcon} aria-hidden="true">
-            <Plus size={18} strokeWidth={2} />
+            <Icon name="plus" size={18} strokeWidth={2} />
           </span>
         </Link>
       </div>

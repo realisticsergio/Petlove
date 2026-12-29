@@ -1,6 +1,7 @@
 'use client';
-import { X } from 'lucide-react';
+
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import Icon from '@/components/common/Icon/Icon';
 import styles from './Modal.module.css';
 
 type ModalProps = {
@@ -56,7 +57,7 @@ export default function Modal({
           aria-label="Закрити модальне вікно"
           onClick={onClose}
         >
-          <X size={24} strokeWidth={1.5} aria-hidden="true" />
+          <Icon name="x" size={24} strokeWidth={1.5} />
         </button>
 
         {children}

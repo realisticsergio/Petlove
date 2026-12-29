@@ -1,7 +1,7 @@
 'use client';
 
-import { X } from 'lucide-react';
 import { useEffect } from 'react';
+import Icon from '@/components/common/Icon/Icon';
 import AuthNav from '@/components/navigation/AuthNav/AuthNav';
 import Nav from '@/components/navigation/Nav/Nav';
 import UserNav from '@/components/navigation/UserNav/UserNav';
@@ -61,7 +61,7 @@ export default function MobileMenu({
             aria-label="Закрити меню"
             onClick={onClose}
           >
-            <X size={32} strokeWidth={1.5} aria-hidden="true" />
+            <Icon name="x" size={32} strokeWidth={1.5} />
           </button>
         </div>
 

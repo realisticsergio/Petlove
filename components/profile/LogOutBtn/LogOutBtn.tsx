@@ -1,7 +1,7 @@
 'use client';
 
-import { LogOut } from 'lucide-react';
 import { useState } from 'react';
+import Icon from '@/components/common/Icon/Icon';
 import ModalApproveAction from '@/components/common/ModalApproveAction/ModalApproveAction';
 import styles from './LogOutBtn.module.css';
 
@@ -15,7 +15,7 @@ export default function LogOutBtn() {
         className={styles.button}
         onClick={() => setIsModalOpen(true)}
       >
-        <LogOut size={18} strokeWidth={1.8} aria-hidden="true" />
+        <Icon name="log-out" size={18} strokeWidth={1.8} />
         <span>Log out</span>
       </button>
 

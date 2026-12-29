@@ -1,22 +1,18 @@
 'use client';
 
-import axios from 'axios';
-import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import Icon from '@/components/common/Icon/Icon';
 import { updateUser } from '@/redux/auth/authSlice';
 import { useAppDispatch } from '@/redux/hooks';
 import { removePet } from '@/services/pets';
 import type { Pet } from '@/types/pets';
 import { formatBirthday } from '@/utils/formatDate';
+import { getErrorMessage } from '@/utils/getErrorMessage';
 import styles from './PetsItem.module.css';
 
 type PetsItemProps = {
   pet: Pet;
-};
-
-type ApiErrorResponse = {
-  message?: string;
 };
 
 export default function PetsItem({ pet }: PetsItemProps) {
@@ -32,11 +28,7 @@ export default function PetsItem({ pet }: PetsItemProps) {
       dispatch(updateUser(updatedUser));
       toast.success(`${pet.name} видалено з профілю.`);
     } catch (error) {
-      const message = axios.isAxiosError<ApiErrorResponse>(error)
-        ? error.response?.data?.message
-        : undefined;
-
-      toast.error(message || 'Не вдалося видалити улюбленця.');
+      toast.error(getErrorMessage(error, 'Не вдалося видалити улюбленця.'));
     } finally {
       setIsRemoving(false);
     }
@@ -64,7 +56,7 @@ export default function PetsItem({ pet }: PetsItemProps) {
             disabled={isRemoving}
             onClick={handleRemove}
           >
-            <Trash2 size={18} strokeWidth={1.8} aria-hidden="true" />
+            <Icon name="trash-2" size={18} strokeWidth={1.8} />
           </button>
         </div>
 

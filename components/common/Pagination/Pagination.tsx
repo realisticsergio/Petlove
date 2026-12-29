@@ -1,11 +1,6 @@
 'use client';
 
-import {
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
-} from 'lucide-react';
+import Icon from '@/components/common/Icon/Icon';
 import styles from './Pagination.module.css';
 
 type PaginationItem = number | 'ellipsis';
@@ -58,7 +53,7 @@ export default function Pagination({
           aria-label="Перша сторінка"
           onClick={() => onPageChange(1)}
         >
-          <ChevronsLeft size={20} strokeWidth={1.5} aria-hidden="true" />
+          <Icon name="chevrons-left" size={20} strokeWidth={1.5} />
         </button>
 
         <button
@@ -68,7 +63,7 @@ export default function Pagination({
           aria-label="Попередня сторінка"
           onClick={() => onPageChange(currentPage - 1)}
         >
-          <ChevronLeft size={20} strokeWidth={1.5} aria-hidden="true" />
+          <Icon name="chevron-left" size={20} strokeWidth={1.5} />
         </button>
       </div>
 
@@ -111,7 +106,7 @@ export default function Pagination({
           aria-label="Наступна сторінка"
           onClick={() => onPageChange(currentPage + 1)}
         >
-          <ChevronRight size={20} strokeWidth={1.5} aria-hidden="true" />
+          <Icon name="chevron-right" size={20} strokeWidth={1.5} />
         </button>
 
         <button
@@ -121,7 +116,7 @@ export default function Pagination({
           aria-label="Остання сторінка"
           onClick={() => onPageChange(totalPages)}
         >
-          <ChevronsRight size={20} strokeWidth={1.5} aria-hidden="true" />
+          <Icon name="chevrons-right" size={20} strokeWidth={1.5} />
         </button>
       </div>
     </nav>

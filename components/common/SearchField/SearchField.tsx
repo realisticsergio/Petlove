@@ -1,7 +1,7 @@
 'use client';
 
-import { Search, X } from 'lucide-react';
 import type { ChangeEvent, FormEvent } from 'react';
+import Icon from '@/components/common/Icon/Icon';
 import styles from './SearchField.module.css';
 
 type SearchFieldProps = {
@@ -59,7 +59,7 @@ export default function SearchField({
             aria-label="Очистити пошук"
             onClick={handleClear}
           >
-            <X size={18} strokeWidth={1.5} aria-hidden="true" />
+            <Icon name="x" size={18} strokeWidth={1.5} />
           </button>
         )}
 
@@ -68,7 +68,7 @@ export default function SearchField({
           className={styles.iconButton}
           aria-label="Виконати пошук"
         >
-          <Search size={18} strokeWidth={1.5} aria-hidden="true" />
+          <Icon name="search" size={18} strokeWidth={1.5} />
         </button>
       </div>
     </form>

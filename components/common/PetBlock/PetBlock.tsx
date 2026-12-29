@@ -1,4 +1,4 @@
-import { PawPrint } from 'lucide-react';
+import Icon from '@/components/common/Icon/Icon';
 import styles from './PetBlock.module.css';
 
 type PetInfo = {
@@ -42,7 +42,7 @@ export default function PetBlock({
         </picture>
       ) : (
         <div className={styles.placeholder} aria-hidden="true">
-          <PawPrint size={80} strokeWidth={1.2} />
+          <Icon name="paw-print" size={80} strokeWidth={1.2} />
         </div>
       )}
 

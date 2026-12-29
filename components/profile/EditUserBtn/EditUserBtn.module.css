@@ -19,3 +19,16 @@
   background-color: var(--color-primary);
   transform: scale(1.05);
 }
+
+.upload {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.33;
+  text-decoration: underline;
+  transition: color var(--transition);
+}
+
+.upload:hover,
+.upload:focus-visible {
+  color: var(--color-primary);
+}
