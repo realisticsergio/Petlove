@@ -6,8 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import FormField from '@/components/auth/FormField/FormField';
-import { useAppDispatch } from '@/redux/hooks';
-import { setCredentials } from '@/redux/auth/authSlice';
+import { useAuthenticate } from '@/hooks/useAuthenticate';
 import { loginUser } from '@/services/auth';
 import { loginValidationSchema } from '@/utils/authValidation';
 import styles from './LoginForm.module.css';
@@ -22,7 +21,7 @@ type ApiErrorResponse = {
 };
 
 export default function LoginForm() {
-  const dispatch = useAppDispatch();
+  const authenticate = useAuthenticate();
   const router = useRouter();
 
   return (
@@ -32,16 +31,8 @@ export default function LoginForm() {
       onSubmit={async (values, actions) => {
         try {
           const data = await loginUser(values);
-          const { token, ...user } = data;
 
-          window.localStorage.setItem('petlove-token', token);
-
-          dispatch(
-            setCredentials({
-              user,
-              token,
-            }),
-          );
+          await authenticate(data);
 
           toast.success('Вхід виконано успішно.');
           router.replace('/profile');

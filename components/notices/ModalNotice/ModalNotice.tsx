@@ -1,19 +1,17 @@
 'use client';
 
-import axios from 'axios';
 import { Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import Loader from '@/components/common/Loader/Loader';
 import Modal from '@/components/common/Modal/Modal';
-import { updateUser } from '@/redux/auth/authSlice';
-import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import {
-  addNoticeToFavorites,
-  fetchNoticeById,
-  removeNoticeFromFavorites,
-} from '@/services/notices';
+import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
+import { addViewed } from '@/redux/auth/authSlice';
+import { useAppDispatch } from '@/redux/hooks';
+import { fetchNoticeById } from '@/services/notices';
 import type { Notice } from '@/types/notices';
+import { formatBirthday } from '@/utils/formatDate';
+import { getErrorMessage } from '@/utils/getErrorMessage';
 import styles from './ModalNotice.module.css';
 
 type ModalNoticeProps = {
@@ -22,21 +20,16 @@ type ModalNoticeProps = {
   onClose: () => void;
 };
 
-type ApiErrorResponse = {
-  message?: string;
-};
-
 export default function ModalNotice({
   noticeId,
   isOpen,
   onClose,
 }: ModalNoticeProps) {
   const dispatch = useAppDispatch();
-  const user = useAppSelector((state) => state.auth.user);
+  const { isFavorite, toggleFavorite, updatingNoticeId } = useFavoriteToggle();
 
-  const [notice, setNotice] = useState<Notice | null>(null);
+  const [loadedNotice, setLoadedNotice] = useState<Notice | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [isFavoriteLoading, setIsFavoriteLoading] = useState(false);
   const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
@@ -55,12 +48,15 @@ export default function ModalNotice({
         const data = await fetchNoticeById(currentNoticeId);
 
         if (!isCancelled) {
-          setNotice(data);
+          setLoadedNotice(data);
+          dispatch(addViewed(data));
         }
-      } catch {
+      } catch (error) {
         if (!isCancelled) {
           setLoadError(true);
-          toast.error('Не вдалося завантажити оголошення.');
+          toast.error(
+            getErrorMessage(error, 'Не вдалося завантажити оголошення.'),
+          );
         }
       } finally {
         if (!isCancelled) {
@@ -74,57 +70,11 @@ export default function ModalNotice({
     return () => {
       isCancelled = true;
     };
-  }, [isOpen, noticeId]);
+  }, [dispatch, isOpen, noticeId]);
 
-  const favorites = user?.noticesFavorites ?? [];
-
-  const isFavorite = notice
-    ? favorites.some((item) => item._id === notice._id)
-    : false;
-
-  const handleFavorite = async () => {
-    if (!user || !notice) {
-      return;
-    }
-
-    try {
-      setIsFavoriteLoading(true);
-
-      if (isFavorite) {
-        await removeNoticeFromFavorites(notice._id);
-
-        dispatch(
-          updateUser({
-            ...user,
-            noticesFavorites: favorites.filter(
-              (item) => item._id !== notice._id,
-            ),
-          }),
-        );
-
-        toast.success('Оголошення видалено з улюблених.');
-      } else {
-        await addNoticeToFavorites(notice._id);
-
-        dispatch(
-          updateUser({
-            ...user,
-            noticesFavorites: [...favorites, notice],
-          }),
-        );
-
-        toast.success('Оголошення додано до улюблених.');
-      }
-    } catch (error) {
-      const message = axios.isAxiosError<ApiErrorResponse>(error)
-        ? error.response?.data?.message
-        : undefined;
-
-      toast.error(message || 'Не вдалося оновити список улюблених.');
-    } finally {
-      setIsFavoriteLoading(false);
-    }
-  };
+  // Ignore the previously opened notice while another one loads or fails.
+  const notice = loadedNotice?._id === noticeId ? loadedNotice : null;
+  const isFavoriteLoading = notice !== null && updatingNoticeId === notice._id;
 
   const owner = notice && typeof notice.user === 'object' ? notice.user : null;
 
@@ -167,7 +117,6 @@ export default function ModalNotice({
                   size={18}
                   fill="currentColor"
                   strokeWidth={1.5}
-                  aria-hidden="true"
                 />
                 <span>{notice.popularity}</span>
               </div>
@@ -181,7 +130,7 @@ export default function ModalNotice({
 
               <div>
                 <dt>Birthday</dt>
-                <dd>{notice.birthday}</dd>
+                <dd>{formatBirthday(notice.birthday)}</dd>
               </div>
 
               <div>
@@ -206,11 +155,11 @@ export default function ModalNotice({
                 type="button"
                 className={styles.favoriteButton}
                 disabled={isFavoriteLoading}
-                onClick={handleFavorite}
+                onClick={() => toggleFavorite(notice)}
               >
                 {isFavoriteLoading
                   ? 'Updating...'
-                  : isFavorite
+                  : isFavorite(notice._id)
                     ? 'Remove from'
                     : 'Add to'}
               </button>

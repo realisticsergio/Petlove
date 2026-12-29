@@ -5,8 +5,9 @@ import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import Modal from '@/components/common/Modal/Modal';
 import { useAppDispatch } from '@/redux/hooks';
-import { clearAuth } from '@/redux/auth/authSlice';
-import { api } from '@/services/api';
+import { logOut } from '@/redux/auth/authSlice';
+import { logoutUser } from '@/services/auth';
+import { removeToken } from '@/utils/token';
 import styles from './ModalApproveAction.module.css';
 
 type ModalApproveActionProps = {
@@ -26,14 +27,14 @@ export default function ModalApproveAction({
     setIsLoading(true);
 
     try {
-      await api.post('/users/signout');
+      await logoutUser();
     } catch {
       toast.error(
         'Не вдалося завершити сесію на сервері. Локальний вихід виконано.',
       );
     } finally {
-      window.localStorage.removeItem('petlove-token');
-      dispatch(clearAuth());
+      removeToken();
+      dispatch(logOut());
       setIsLoading(false);
       onClose();
       router.replace('/home');

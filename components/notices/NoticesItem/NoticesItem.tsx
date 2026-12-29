@@ -1,5 +1,6 @@
 import { Heart, Star, Trash2 } from 'lucide-react';
 import type { Notice } from '@/types/notices';
+import { formatBirthday } from '@/utils/formatDate';
 import styles from './NoticesItem.module.css';
 
 type NoticeAction = 'favorite' | 'remove' | 'none';
@@ -65,7 +66,7 @@ export default function NoticesItem({
 
         <div className={styles.detail}>
           <dt>Birthday</dt>
-          <dd>{notice.birthday}</dd>
+          <dd>{formatBirthday(notice.birthday)}</dd>
         </div>
 
         <div className={styles.detail}>

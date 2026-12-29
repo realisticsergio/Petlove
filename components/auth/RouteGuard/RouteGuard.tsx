@@ -14,6 +14,8 @@ export default function RouteGuard({ children, access }: RouteGuardProps) {
   const router = useRouter();
   const isLoggedIn = useAppSelector((state) => state.auth.isLoggedIn);
 
+  const hasLoggedOut = useAppSelector((state) => state.auth.hasLoggedOut);
+
   const shouldRedirect =
     (access === 'private' && !isLoggedIn) || (access === 'guest' && isLoggedIn);
 
@@ -22,8 +24,13 @@ export default function RouteGuard({ children, access }: RouteGuardProps) {
       return;
     }
 
-    router.replace(access === 'private' ? '/login' : '/profile');
-  }, [access, router, shouldRedirect]);
+    if (access === 'guest') {
+      router.replace('/profile');
+      return;
+    }
+
+    router.replace(hasLoggedOut ? '/home' : '/login');
+  }, [access, hasLoggedOut, router, shouldRedirect]);
 
   if (shouldRedirect) {
     return <Loader fullScreen label="Перенаправлення" />;

@@ -6,8 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import FormField from '@/components/auth/FormField/FormField';
-import { setCredentials } from '@/redux/auth/authSlice';
-import { useAppDispatch } from '@/redux/hooks';
+import { useAuthenticate } from '@/hooks/useAuthenticate';
 import { registerUser } from '@/services/auth';
 import { registrationValidationSchema } from '@/utils/authValidation';
 import styles from './RegistrationForm.module.css';
@@ -24,7 +23,7 @@ type ApiErrorResponse = {
 };
 
 export default function RegistrationForm() {
-  const dispatch = useAppDispatch();
+  const authenticate = useAuthenticate();
   const router = useRouter();
 
   return (
@@ -38,16 +37,8 @@ export default function RegistrationForm() {
             email: values.email,
             password: values.password,
           });
-          const { token, ...user } = data;
 
-          window.localStorage.setItem('petlove-token', token);
-
-          dispatch(
-            setCredentials({
-              user,
-              token,
-            }),
-          );
+          await authenticate(data);
 
           toast.success('Реєстрацію завершено успішно.');
           router.replace('/profile');

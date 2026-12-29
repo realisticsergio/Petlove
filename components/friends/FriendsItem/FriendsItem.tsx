@@ -6,7 +6,12 @@ type FriendsItemProps = {
 };
 
 function getWorkTime(friend: Friend) {
-  const openDay = friend.workDays?.find((day) => day.isOpen);
+  const workDays = friend.workDays ?? [];
+  const openDay = workDays.find((day) => day.isOpen);
+
+  if (workDays.length > 0 && !openDay) {
+    return 'Closed';
+  }
 
   if (!openDay?.from || !openDay?.to) {
     return 'Day and night';

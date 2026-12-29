@@ -1,6 +1,5 @@
 'use client';
 
-import axios from 'axios';
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import Loader from '@/components/common/Loader/Loader';
@@ -13,19 +12,12 @@ import NoticesFilters, {
   type NoticesFilterValues,
 } from '@/components/notices/NoticesFilters/NoticesFilters';
 import NoticesList from '@/components/notices/NoticesList/NoticesList';
-import { updateUser } from '@/redux/auth/authSlice';
-import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import {
-  addNoticeToFavorites,
-  fetchNotices,
-  removeNoticeFromFavorites,
-} from '@/services/notices';
+import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
+import { useAppSelector } from '@/redux/hooks';
+import { fetchNotices } from '@/services/notices';
 import type { Notice, NoticesQuery } from '@/types/notices';
+import { getErrorMessage } from '@/utils/getErrorMessage';
 import styles from './NoticesPageClient.module.css';
-
-type ApiErrorResponse = {
-  message?: string;
-};
 
 const NOTICES_PER_PAGE = 6;
 
@@ -51,10 +43,9 @@ function getSortQuery(
 }
 
 export default function NoticesPageClient() {
-  const dispatch = useAppDispatch();
-
   const user = useAppSelector((state) => state.auth.user);
   const isLoggedIn = useAppSelector((state) => state.auth.isLoggedIn);
+  const { toggleFavorite, updatingNoticeId } = useFavoriteToggle();
 
   const [filters, setFilters] = useState<NoticesFilterValues>(
     initialNoticesFilters,
@@ -63,7 +54,6 @@ export default function NoticesPageClient() {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
-  const [updatingNoticeId, setUpdatingNoticeId] = useState<string | null>(null);
   const [selectedNoticeId, setSelectedNoticeId] = useState<string | null>(null);
   const [isAttentionOpen, setIsAttentionOpen] = useState(false);
 
@@ -91,13 +81,11 @@ export default function NoticesPageClient() {
         }
       } catch (error) {
         if (!isCancelled) {
-          const message = axios.isAxiosError<ApiErrorResponse>(error)
-            ? error.response?.data?.message
-            : undefined;
-
           setNotices([]);
           setTotalPages(0);
-          toast.error(message || 'Не вдалося завантажити оголошення.');
+          toast.error(
+            getErrorMessage(error, 'Не вдалося завантажити оголошення.'),
+          );
         }
       } finally {
         if (!isCancelled) {
@@ -130,51 +118,13 @@ export default function NoticesPageClient() {
     setSelectedNoticeId(notice._id);
   };
 
-  const handleFavorite = async (notice: Notice) => {
-    if (!isLoggedIn || !user) {
+  const handleFavorite = (notice: Notice) => {
+    if (!isLoggedIn) {
       setIsAttentionOpen(true);
       return;
     }
 
-    const isFavorite = favoriteIds.includes(notice._id);
-
-    try {
-      setUpdatingNoticeId(notice._id);
-
-      if (isFavorite) {
-        await removeNoticeFromFavorites(notice._id);
-
-        dispatch(
-          updateUser({
-            ...user,
-            noticesFavorites: favorites.filter(
-              (item) => item._id !== notice._id,
-            ),
-          }),
-        );
-
-        toast.success('Оголошення видалено з улюблених.');
-      } else {
-        await addNoticeToFavorites(notice._id);
-
-        dispatch(
-          updateUser({
-            ...user,
-            noticesFavorites: [...favorites, notice],
-          }),
-        );
-
-        toast.success('Оголошення додано до улюблених.');
-      }
-    } catch (error) {
-      const message = axios.isAxiosError<ApiErrorResponse>(error)
-        ? error.response?.data?.message
-        : undefined;
-
-      toast.error(message || 'Не вдалося оновити список улюблених.');
-    } finally {
-      setUpdatingNoticeId(null);
-    }
+    void toggleFavorite(notice);
   };
 
   const handlePageChange = (page: number) => {

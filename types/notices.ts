@@ -19,7 +19,7 @@ export interface Notice {
   _id: string;
   title: string;
   name: string;
-  birthday: string;
+  birthday: string | null;
   species: PetSpecies;
   sex: PetSex;
   category: NoticeCategory;

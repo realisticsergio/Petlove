@@ -8,6 +8,7 @@ import { updateUser } from '@/redux/auth/authSlice';
 import { useAppDispatch } from '@/redux/hooks';
 import { removePet } from '@/services/pets';
 import type { Pet } from '@/types/pets';
+import { formatBirthday } from '@/utils/formatDate';
 import styles from './PetsItem.module.css';
 
 type PetsItemProps = {
@@ -75,7 +76,7 @@ export default function PetsItem({ pet }: PetsItemProps) {
 
           <div className={styles.detail}>
             <dt>Birthday</dt>
-            <dd>{pet.birthday}</dd>
+            <dd>{formatBirthday(pet.birthday)}</dd>
           </div>
 
           <div className={styles.detail}>
