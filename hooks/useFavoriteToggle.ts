@@ -16,6 +16,8 @@ export function useFavoriteToggle() {
   );
   const [updatingNoticeId, setUpdatingNoticeId] = useState<string | null>(null);
 
+  const [isCongratsOpen, setIsCongratsOpen] = useState(false);
+
   const isFavorite = (noticeId: string) =>
     favorites?.some((notice) => notice._id === noticeId) ?? false;
 
@@ -28,9 +30,16 @@ export function useFavoriteToggle() {
         dispatch(removeFavorite(notice._id));
         toast.success('Оголошення видалено з улюблених.');
       } else {
+        const isFirstFavorite = !favorites?.length;
+
         await addNoticeToFavorites(notice._id);
         dispatch(addFavorite(notice));
-        toast.success('Оголошення додано до улюблених.');
+
+        if (isFirstFavorite) {
+          setIsCongratsOpen(true);
+        } else {
+          toast.success('Оголошення додано до улюблених.');
+        }
       }
     } catch (error) {
       toast.error(
@@ -41,5 +50,11 @@ export function useFavoriteToggle() {
     }
   };
 
-  return { isFavorite, toggleFavorite, updatingNoticeId };
+  return {
+    isFavorite,
+    toggleFavorite,
+    updatingNoticeId,
+    isCongratsOpen,
+    closeCongrats: () => setIsCongratsOpen(false),
+  };
 }

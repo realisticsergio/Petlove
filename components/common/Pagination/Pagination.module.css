@@ -2,19 +2,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 11px;
+  gap: 8px;
 }
 
 .group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .button {
   display: inline-flex;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
@@ -52,6 +52,25 @@
   cursor: default;
 }
 
+.wideOnly {
+  display: none;
+}
+
+@media screen and (min-width: 375px) {
+  .pagination {
+    gap: 11px;
+  }
+
+  .group {
+    gap: 6px;
+  }
+
+  .button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
 @media screen and (min-width: 768px) {
   .pagination {
     gap: 24px;
@@ -65,5 +84,9 @@
     width: 44px;
     height: 44px;
     font-size: 18px;
+  }
+
+  .wideOnly {
+    display: inline-flex;
   }
 }

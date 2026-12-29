@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import Icon from '@/components/common/Icon/Icon';
 import Loader from '@/components/common/Loader/Loader';
 import Modal from '@/components/common/Modal/Modal';
+import ModalCongrats from '@/components/notices/ModalCongrats/ModalCongrats';
 import { useFavoriteToggle } from '@/hooks/useFavoriteToggle';
 import { addViewed } from '@/redux/auth/authSlice';
 import { useAppDispatch } from '@/redux/hooks';
@@ -26,7 +27,13 @@ export default function ModalNotice({
   onClose,
 }: ModalNoticeProps) {
   const dispatch = useAppDispatch();
-  const { isFavorite, toggleFavorite, updatingNoticeId } = useFavoriteToggle();
+  const {
+    isFavorite,
+    toggleFavorite,
+    updatingNoticeId,
+    isCongratsOpen,
+    closeCongrats,
+  } = useFavoriteToggle();
 
   const [loadedNotice, setLoadedNotice] = useState<Notice | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -85,99 +92,112 @@ export default function ModalNotice({
       : null;
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} ariaLabel="Notice information">
-      <div className={styles.wrapper}>
-        {isLoading && <Loader label="Loading notice" />}
+    <>
+      <Modal isOpen={isOpen} onClose={onClose} ariaLabel="Notice information">
+        <div className={styles.wrapper}>
+          {isLoading && <Loader label="Loading notice" />}
 
-        {!isLoading && loadError && (
-          <p className={styles.error}>
-            Notice information could not be loaded.
-          </p>
-        )}
+          {!isLoading && loadError && (
+            <p className={styles.error}>
+              Notice information could not be loaded.
+            </p>
+          )}
 
-        {!isLoading && notice && (
-          <>
-            <div className={styles.imageWrapper}>
-              <img
-                className={styles.image}
-                src={notice.imgURL}
-                alt={notice.title}
-                width={360}
-                height={240}
-              />
-
-              <span className={styles.category}>{notice.category}</span>
-            </div>
-
-            <div className={styles.heading}>
-              <h2 className={styles.title}>{notice.title}</h2>
-
-              <div className={styles.popularity}>
-                <Icon
-                  name="star"
-                  size={18}
-                  fill="currentColor"
-                  strokeWidth={1.5}
+          {!isLoading && notice && (
+            <>
+              <div className={styles.imageWrapper}>
+                <img
+                  className={styles.image}
+                  src={notice.imgURL}
+                  alt={notice.title}
+                  width={360}
+                  height={240}
                 />
-                <span>{notice.popularity}</span>
-              </div>
-            </div>
 
-            <dl className={styles.details}>
-              <div>
-                <dt>Name</dt>
-                <dd>{notice.name}</dd>
+                <span className={styles.category}>{notice.category}</span>
               </div>
 
-              <div>
-                <dt>Birthday</dt>
-                <dd>{formatBirthday(notice.birthday)}</dd>
+              <div className={styles.heading}>
+                <h2 className={styles.title}>{notice.title}</h2>
+
+                <div className={styles.popularity}>
+                  <Icon
+                    name="star"
+                    size={18}
+                    fill="currentColor"
+                    strokeWidth={1.5}
+                  />
+                  <span>{notice.popularity}</span>
+                </div>
               </div>
 
-              <div>
-                <dt>Sex</dt>
-                <dd>{notice.sex}</dd>
-              </div>
+              <dl className={styles.details}>
+                <div>
+                  <dt>Name</dt>
+                  <dd>{notice.name}</dd>
+                </div>
 
-              <div>
-                <dt>Species</dt>
-                <dd>{notice.species}</dd>
-              </div>
-            </dl>
+                <div>
+                  <dt>Birthday</dt>
+                  <dd>{formatBirthday(notice.birthday)}</dd>
+                </div>
 
-            <p className={styles.comment}>{notice.comment}</p>
+                <div>
+                  <dt>Sex</dt>
+                  <dd>{notice.sex}</dd>
+                </div>
 
-            {notice.price !== undefined && (
-              <p className={styles.price}>${notice.price}</p>
-            )}
+                <div>
+                  <dt>Species</dt>
+                  <dd>{notice.species}</dd>
+                </div>
+              </dl>
 
-            <div className={styles.actions}>
-              <button
-                type="button"
-                className={styles.favoriteButton}
-                disabled={isFavoriteLoading}
-                onClick={() => toggleFavorite(notice)}
-              >
-                {isFavoriteLoading
-                  ? 'Updating...'
-                  : isFavorite(notice._id)
-                    ? 'Remove from'
-                    : 'Add to'}
-              </button>
+              <p className={styles.comment}>{notice.comment}</p>
 
-              {contactHref ? (
-                <a className={styles.contactButton} href={contactHref}>
-                  Contact
-                </a>
-              ) : (
-                <span className={`${styles.contactButton} ${styles.disabled}`}>
-                  Contact
-                </span>
+              {notice.price !== undefined && (
+                <p className={styles.price}>${notice.price}</p>
               )}
-            </div>
-          </>
-        )}
-      </div>
-    </Modal>
+
+              <div className={styles.actions}>
+                <button
+                  type="button"
+                  className={styles.favoriteButton}
+                  disabled={isFavoriteLoading}
+                  onClick={() => toggleFavorite(notice)}
+                >
+                  {isFavoriteLoading
+                    ? 'Updating...'
+                    : isFavorite(notice._id)
+                      ? 'Remove from'
+                      : 'Add to'}
+                </button>
+
+                {contactHref ? (
+                  <a className={styles.contactButton} href={contactHref}>
+                    Contact
+                  </a>
+                ) : (
+                  <span
+                    className={`${styles.contactButton} ${styles.disabled}`}
+                  >
+                    Contact
+                  </span>
+                )}
+              </div>
+            </>
+          )}
+        </div>
+      </Modal>
+
+      <ModalCongrats
+        isOpen={isCongratsOpen}
+        onClose={closeCongrats}
+        onGoToProfile={() => {
+          closeCongrats();
+          onClose();
+        }}
+      />
+    </>
   );
 }

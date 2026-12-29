@@ -6,6 +6,7 @@ import Loader from '@/components/common/Loader/Loader';
 import Pagination from '@/components/common/Pagination/Pagination';
 import Title from '@/components/common/Title/Title';
 import ModalAttention from '@/components/notices/ModalAttention/ModalAttention';
+import ModalCongrats from '@/components/notices/ModalCongrats/ModalCongrats';
 import ModalNotice from '@/components/notices/ModalNotice/ModalNotice';
 import NoticesFilters, {
   initialNoticesFilters,
@@ -45,7 +46,8 @@ function getSortQuery(
 export default function NoticesPageClient() {
   const user = useAppSelector((state) => state.auth.user);
   const isLoggedIn = useAppSelector((state) => state.auth.isLoggedIn);
-  const { toggleFavorite, updatingNoticeId } = useFavoriteToggle();
+  const { toggleFavorite, updatingNoticeId, isCongratsOpen, closeCongrats } =
+    useFavoriteToggle();
 
   const [filters, setFilters] = useState<NoticesFilterValues>(
     initialNoticesFilters,
@@ -170,6 +172,8 @@ export default function NoticesPageClient() {
         isOpen={isAttentionOpen}
         onClose={() => setIsAttentionOpen(false)}
       />
+
+      <ModalCongrats isOpen={isCongratsOpen} onClose={closeCongrats} />
 
       <ModalNotice
         noticeId={selectedNoticeId}

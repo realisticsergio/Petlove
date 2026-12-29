@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import Select from 'react-select';
 import AsyncSelect from 'react-select/async';
 import toast from 'react-hot-toast';
 import Icon from '@/components/common/Icon/Icon';
@@ -48,6 +49,46 @@ const sortOptions: Array<{
   { value: 'cheap', label: 'Cheap' },
   { value: 'expensive', label: 'Expensive' },
 ];
+
+type FilterSelectProps<Value extends string> = {
+  id: string;
+  label: string;
+  placeholder: string;
+  value: Value | '';
+  options: Value[];
+  onChange: (value: Value | '') => void;
+};
+
+function FilterSelect<Value extends string>({
+  id,
+  label,
+  placeholder,
+  value,
+  options,
+  onChange,
+}: FilterSelectProps<Value>) {
+  const selectOptions: Array<{ value: Value | ''; label: string }> = [
+    { value: '', label: 'Show all' },
+    ...options.map((option) => ({ value: option, label: option })),
+  ];
+
+  return (
+    <Select
+      instanceId={id}
+      inputId={id}
+      className={styles.select}
+      classNamePrefix="filter"
+      aria-label={label}
+      isSearchable={false}
+      placeholder={placeholder}
+      options={selectOptions}
+      value={
+        value ? selectOptions.find((option) => option.value === value) : null
+      }
+      onChange={(option) => onChange(option?.value ?? '')}
+    />
+  );
+}
 
 export default function NoticesFilters({
   values,
@@ -133,61 +174,38 @@ export default function NoticesFilters({
           ariaLabel="Search notices"
         />
 
-        <select
-          className={styles.select}
+        <FilterSelect
+          id="notice-category"
+          label="Notice category"
+          placeholder="Category"
           value={values.category}
-          aria-label="Notice category"
-          onChange={(event) =>
-            updateFilters('category', event.target.value as NoticeCategory | '')
-          }
-        >
-          <option value="">Category</option>
+          options={categories}
+          onChange={(category) => updateFilters('category', category)}
+        />
 
-          {categories.map((category) => (
-            <option key={category} value={category}>
-              {category}
-            </option>
-          ))}
-        </select>
-
-        <select
-          className={styles.select}
+        <FilterSelect
+          id="notice-sex"
+          label="Pet sex"
+          placeholder="By gender"
           value={values.sex}
-          aria-label="Pet sex"
-          onChange={(event) =>
-            updateFilters('sex', event.target.value as PetSex | '')
-          }
-        >
-          <option value="">By gender</option>
+          options={sexOptions}
+          onChange={(sex) => updateFilters('sex', sex)}
+        />
 
-          {sexOptions.map((sex) => (
-            <option key={sex} value={sex}>
-              {sex}
-            </option>
-          ))}
-        </select>
-
-        <select
-          className={styles.select}
+        <FilterSelect
+          id="notice-species"
+          label="Pet species"
+          placeholder="By type"
           value={values.species}
-          aria-label="Pet species"
-          onChange={(event) =>
-            updateFilters('species', event.target.value as PetSpecies | '')
-          }
-        >
-          <option value="">By type</option>
-
-          {speciesOptions.map((species) => (
-            <option key={species} value={species}>
-              {species}
-            </option>
-          ))}
-        </select>
+          options={speciesOptions}
+          onChange={(species) => updateFilters('species', species)}
+        />
 
         <AsyncSelect<CityOption, false>
           instanceId="notice-location"
-          className={styles.location}
-          classNamePrefix="location"
+          className={styles.select}
+          classNamePrefix="filter"
+          aria-label="Location"
           value={values.location}
           loadOptions={loadCityOptions}
           cacheOptions

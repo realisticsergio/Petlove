@@ -3,31 +3,42 @@
 import Icon from '@/components/common/Icon/Icon';
 import styles from './Pagination.module.css';
 
-type PaginationItem = number | 'ellipsis';
-
 type PaginationProps = {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
 };
 
-function getPaginationItems(
+const VISIBLE_PAGES = 3;
+
+// Three pages around the current one, clamped to the available range.
+function getVisiblePages(currentPage: number, totalPages: number): number[] {
+  const lastStart = Math.max(totalPages - VISIBLE_PAGES + 1, 1);
+  const start = Math.min(Math.max(currentPage - 1, 1), lastStart);
+  const length = Math.min(VISIBLE_PAGES, totalPages);
+
+  return Array.from({ length }, (_, index) => start + index);
+}
+
+// Mobile has less room: two pages at either end, otherwise only the current one.
+function isVisibleOnMobile(
+  page: number,
   currentPage: number,
   totalPages: number,
-): PaginationItem[] {
-  if (totalPages <= 3) {
-    return Array.from({ length: totalPages }, (_, index) => index + 1);
+): boolean {
+  if (totalPages <= VISIBLE_PAGES) {
+    return true;
   }
 
   if (currentPage <= 2) {
-    return [1, 2, 'ellipsis'];
+    return page <= 2;
   }
 
   if (currentPage >= totalPages - 1) {
-    return ['ellipsis', totalPages - 1, totalPages];
+    return page >= totalPages - 1;
   }
 
-  return ['ellipsis', currentPage, 'ellipsis'];
+  return page === currentPage;
 }
 
 export default function Pagination({
@@ -39,7 +50,12 @@ export default function Pagination({
     return null;
   }
 
-  const items = getPaginationItems(currentPage, totalPages);
+  const pages = getVisiblePages(currentPage, totalPages);
+  const ellipsis = (
+    <span className={`${styles.button} ${styles.ellipsis}`} aria-hidden="true">
+      ...
+    </span>
+  );
   const isFirstPage = currentPage === 1;
   const isLastPage = currentPage === totalPages;
 
@@ -68,34 +84,29 @@ export default function Pagination({
       </div>
 
       <div className={styles.group}>
-        {items.map((item, index) => {
-          if (item === 'ellipsis') {
-            return (
-              <span
-                key={`ellipsis-${index}`}
-                className={`${styles.button} ${styles.ellipsis}`}
-                aria-hidden="true"
-              >
-                ...
-              </span>
-            );
-          }
+        {pages[0] > 1 && ellipsis}
 
-          const isActive = item === currentPage;
+        {pages.map((page) => {
+          const isActive = page === currentPage;
+          const isMobile = isVisibleOnMobile(page, currentPage, totalPages);
 
           return (
             <button
-              key={item}
+              key={page}
               type="button"
-              className={`${styles.button} ${isActive ? styles.active : ''}`}
-              aria-label={`Сторінка ${item}`}
+              className={`${styles.button} ${isActive ? styles.active : ''} ${
+                isMobile ? '' : styles.wideOnly
+              }`}
+              aria-label={`Сторінка ${page}`}
               aria-current={isActive ? 'page' : undefined}
-              onClick={() => onPageChange(item)}
+              onClick={() => onPageChange(page)}
             >
-              {item}
+              {page}
             </button>
           );
         })}
+
+        {pages[pages.length - 1] < totalPages && ellipsis}
       </div>
 
       <div className={styles.group}>

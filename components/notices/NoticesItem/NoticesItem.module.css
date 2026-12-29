@@ -20,19 +20,6 @@
   background-color: var(--color-primary-light);
 }
 
-.category {
-  position: absolute;
-  top: 12px;
-  left: 0;
-  padding: 8px 14px;
-  border-radius: 0 var(--radius-round) var(--radius-round) 0;
-  color: var(--color-primary);
-  background-color: var(--color-primary-light);
-  font-size: 12px;
-  font-weight: 500;
-  text-transform: capitalize;
-}
-
 .heading {
   display: flex;
   align-items: flex-start;
@@ -62,14 +49,19 @@
 }
 
 .details {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   margin: 16px 0 0;
 }
 
 .detail {
-  min-width: 0;
+  flex-shrink: 0;
+}
+
+/* Only the free-form pet name can be long enough to need shortening. */
+.detail:first-child {
+  max-width: 90px;
 }
 
 .detail dt {
@@ -160,5 +152,9 @@
 
   .title {
     font-size: 18px;
+  }
+
+  .details {
+    column-gap: 14px;
   }
 }

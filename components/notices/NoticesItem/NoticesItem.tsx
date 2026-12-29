@@ -40,8 +40,6 @@ export default function NoticesItem({
           height={178}
           loading="lazy"
         />
-
-        <span className={styles.category}>{notice.category}</span>
       </div>
 
       <div className={styles.heading}>
@@ -72,6 +70,11 @@ export default function NoticesItem({
         <div className={styles.detail}>
           <dt>Species</dt>
           <dd>{notice.species}</dd>
+        </div>
+
+        <div className={styles.detail}>
+          <dt>Category</dt>
+          <dd>{notice.category}</dd>
         </div>
       </dl>
 
