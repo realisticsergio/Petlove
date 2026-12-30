@@ -45,3 +45,6 @@ CLAUDE.md
 PRD.md
 ROADMAP.md
 .claude/
+.agents/
+.continue/
+.lingma/
