@@ -31,6 +31,9 @@
 }
 
 html {
+  /* Next.js skips scrolling to the top while the new page is still in view.
+     The header is outside the page, so its height has to be counted too. */
+  scroll-padding-top: 114px;
   scroll-behavior: smooth;
 }
 

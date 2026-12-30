@@ -154,7 +154,14 @@
     font-size: 18px;
   }
 
+  /* Keep all details on one line: a long pet name is shortened instead. */
   .details {
-    column-gap: 14px;
+    flex-wrap: nowrap;
+    column-gap: clamp(10px, 4%, 14px);
+  }
+
+  .detail:first-child {
+    min-width: 0;
+    flex-shrink: 1;
   }
 }
