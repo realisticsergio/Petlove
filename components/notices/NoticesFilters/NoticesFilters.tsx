@@ -65,18 +65,19 @@ function formatCityLabel(
   { context, inputValue }: { context: string; inputValue: string },
 ) {
   const query = inputValue.trim();
+  const start = label.toLowerCase().indexOf(query.toLowerCase());
 
-  if (
-    context !== 'menu' ||
-    !label.toLowerCase().startsWith(query.toLowerCase())
-  ) {
+  if (context !== 'menu' || !query || start === -1) {
     return label;
   }
 
+  const end = start + query.length;
+
   return (
     <>
-      <span className={styles.match}>{label.slice(0, query.length)}</span>
-      {label.slice(query.length)}
+      {label.slice(0, start)}
+      <span className={styles.match}>{label.slice(start, end)}</span>
+      {label.slice(end)}
     </>
   );
 }
