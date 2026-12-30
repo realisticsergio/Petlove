@@ -1,83 +1,91 @@
-# Petlove
+# 🐾 Petlove
 
-Petlove is a responsive web application for pet owners and people who want to find, adopt, sell, or help animals.
+**Petlove** is a responsive web application for pet owners and people who want to find, adopt, sell, or help animals. The application provides pet-related news, partner organizations, searchable and filterable pet notices, user authentication, personal profiles, favorite and viewed notices tracking, and management of the user's own pets.
 
-The application provides pet-related news, partner organizations, searchable notices, user authentication, personal profiles, favorite notices, viewed notices, and management of the user's pets.
+🌐 **Live Demo:** [petlove-lyart.vercel.app](https://petlove-lyart.vercel.app)  
+📦 **Repository:** [github.com/realisticsergio/Petlove](https://github.com/realisticsergio/Petlove)
 
-## Features
+---
 
-- User registration and login
-- Session restoration after page reload
-- Public and private routes
-- Responsive navigation and mobile menu
-- Pet-related news with server pagination and search
-- Partner organizations with contact information
-- Notices with:
-  - keyword search
-  - category filtering
-  - gender filtering
-  - species filtering
-  - location search
-  - sorting by popularity and price
-  - server pagination
-- Adding and removing favorite notices
-- Detailed notice modal with contact links
-- User profile editing
-- Adding and deleting user pets
-- Favorite and viewed notices tabs
-- Notifications for successful and failed operations
-- Responsive images for mobile, tablet, desktop, and Retina displays
-- Accessible modal windows and navigation
+## ✨ Features
 
-## Technologies
+- **Authentication & Authorization:**
+  - User registration and login with form validation
+  - Automatic session restoration after page reload
+  - Route protection (Public, Guest-only, and Private routes)
+- **Navigation & UI:**
+  - Responsive header and adaptive mobile burger menu
+  - Toast notifications for successful and failed operations
+  - Accessible modal windows and keyboard-friendly navigation
+- **News & Friends:**
+  - Pet-related news feed with keyword search and server-side pagination
+  - Partner organizations directory with working contact links (`tel:`, `mailto:`, website) and working hours
+- **Notices Catalog (`/notices`):**
+  - Search by keyword and location
+  - Filtering by category, gender, and species
+  - Sorting by popularity and price
+  - Server-side pagination
+  - Detailed notice modal with popularity rating and owner contact actions
+  - Adding/removing favorite notices with first-favorite congratulation modal
+- **Personal Cabinet (`/profile` & `/add-pet`):**
+  - User profile editing (name, email, phone, avatar)
+  - Adding and deleting user's own pets with validation
+  - Tabs for **My favorite pets** and **Viewed** notices
 
-- Next.js 16
-- React 19
-- TypeScript
-- Redux Toolkit
-- React Redux
-- Axios
-- React Hook Form
-- Yup
-- React Select
-- React Hot Toast
-- SVG sprite with Lucide icons
-- CSS Modules
-- ESLint
-- Prettier
+---
 
-## Responsive breakpoints
+## 🛠 Tech Stack
 
-- Mobile: from 320px
-- Adaptive mobile layout: from 375px
-- Tablet: from 768px
-- Desktop: from 1280px
+- **Framework & Core:** Next.js 16 (App Router), React 19, TypeScript
+- **State Management:** Redux Toolkit, React Redux
+- **HTTP Client:** Axios
+- **Forms & Validation:** React Hook Form, Yup
+- **UI & Styling:** CSS Modules, React Select, React Hot Toast, SVG Sprite (Lucide icons)
+- **Code Quality:** ESLint, Prettier
 
-## Routes
+---
 
-| Route       | Access     | Description             |
-| ----------- | ---------- | ----------------------- |
-| `/home`     | Public     | Home page               |
-| `/news`     | Public     | Pet-related news        |
-| `/notices`  | Public     | Pet notices and filters |
-| `/friends`  | Public     | Partner organizations   |
-| `/register` | Guest only | Registration            |
-| `/login`    | Guest only | Login                   |
-| `/profile`  | Private    | User profile            |
-| `/add-pet`  | Private    | Add a pet               |
+## 📱 Responsive Breakpoints
 
-## Design
+- **Mobile:** from `320px`
+- **Adaptive Mobile:** from `375px`
+- **Tablet:** from `768px`
+- **Desktop:** from `1280px`
 
-[Figma design](https://www.figma.com/design/2INync0MILh0OdzkDzDqfs/Petl%25F0%259F%2592%259Bve--Copy-?node-id=0-1)
+---
 
-## Backend
+## 🗺 Application Routes
 
-[Petlove API documentation](https://petlove.b.goit.study/api-docs/)
+| Route | Access | Description |
+| :--- | :--- | :--- |
+| `/home` | Public | Landing page with hero banner |
+| `/news` | Public | Pet-related news with search and pagination |
+| `/notices` | Public | Pet notices catalog with filters and sorting |
+| `/friends` | Public | Partner organizations and shelters |
+| `/register` | Guest only | New user registration |
+| `/login` | Guest only | User login |
+| `/profile` | Private | User profile, pets list, favorites, and viewed history |
+| `/add-pet` | Private | Form to add a new pet to user's profile |
 
-Base API URL:
+---
 
-```text
-https://petlove.b.goit.study/api
-```
+## 🔗 Design & Backend API
 
-git clone https://github.com/realisticsergio/Petlove.git
+- **Design:** [Figma Design Mockup](https://www.figma.com/design/2INyndMIh0OdzkDzDqfs/Petl%F0%9F%92%9Bve--Copy-?node-id=0-1&p=f&t=emYgbgARKm0g07h7-0)
+- **API Documentation:** [Petlove Swagger Docs](https://petlove.b.goit.study/api-docs)
+- **Base API URL:** `https://petlove.b.goit.study/api`
+
+---
+📜 Available Scripts
+npm run dev — starts the local development server
+
+npm run build — creates an optimized production build
+
+npm run start — runs the built production application
+
+npm run lint — checks the codebase with ESLint
+
+npm run typecheck — runs TypeScript type checking
+
+👨‍💻 Author
+Shambir Serhiy (realistic.sergio@gmail.com) — Full-Stack Developer
