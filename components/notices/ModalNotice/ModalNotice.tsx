@@ -15,6 +15,8 @@ import { formatBirthday } from '@/utils/formatDate';
 import { getErrorMessage } from '@/utils/getErrorMessage';
 import styles from './ModalNotice.module.css';
 
+const MAX_STARS = 5;
+
 type ModalNoticeProps = {
   noticeId: string | null;
   isOpen: boolean;
@@ -93,7 +95,12 @@ export default function ModalNotice({
 
   return (
     <>
-      <Modal isOpen={isOpen} onClose={onClose} ariaLabel="Notice information">
+      <Modal
+        isOpen={isOpen}
+        onClose={onClose}
+        ariaLabel="Notice information"
+        className={styles.modal}
+      >
         <div className={styles.wrapper}>
           {isLoading && <Loader label="Loading notice" />}
 
@@ -110,25 +117,32 @@ export default function ModalNotice({
                   className={styles.image}
                   src={notice.imgURL}
                   alt={notice.title}
-                  width={360}
-                  height={240}
+                  width={150}
+                  height={150}
                 />
 
                 <span className={styles.category}>{notice.category}</span>
               </div>
 
-              <div className={styles.heading}>
-                <h2 className={styles.title}>{notice.title}</h2>
+              <h2 className={styles.title}>{notice.title}</h2>
 
-                <div className={styles.popularity}>
+              <div className={styles.popularity}>
+                <span className="visually-hidden">Popularity:</span>
+
+                {Array.from({ length: MAX_STARS }, (_, index) => (
                   <Icon
+                    key={index}
                     name="star"
-                    size={18}
+                    size={16}
                     fill="currentColor"
-                    strokeWidth={1.5}
+                    strokeWidth={0}
+                    className={
+                      index < notice.popularity ? styles.filledStar : undefined
+                    }
                   />
-                  <span>{notice.popularity}</span>
-                </div>
+                ))}
+
+                <span>{notice.popularity}</span>
               </div>
 
               <dl className={styles.details}>
@@ -171,6 +185,12 @@ export default function ModalNotice({
                     : isFavorite(notice._id)
                       ? 'Remove from'
                       : 'Add to'}
+
+                  <Icon
+                    name="heart"
+                    size={18}
+                    fill={isFavorite(notice._id) ? 'currentColor' : 'none'}
+                  />
                 </button>
 
                 {contactHref ? (

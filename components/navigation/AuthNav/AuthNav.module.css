@@ -67,14 +67,14 @@
 
 .light .register {
   color: var(--color-primary);
-  background-color: var(--color-surface);
+  background-color: var(--color-primary-light);
 }
 
 .light .register:hover,
 .light .register:focus-visible,
 .light .register.active {
   color: var(--color-primary-hover);
-  background-color: var(--color-primary-light);
+  background-color: var(--color-surface);
 }
 
 .mobile {
@@ -85,10 +85,31 @@
 
 .mobile .link {
   width: 100%;
+  min-height: 42px;
+}
+
+.mobile.light .login {
+  border-color: var(--color-surface);
 }
 
 @media screen and (min-width: 768px) {
   .authNav:not(.mobile) {
     display: flex;
+  }
+
+  .link {
+    font-size: 16px;
+    line-height: 1.25;
+    letter-spacing: -0.48px;
+  }
+
+  .mobile {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .mobile .link {
+    width: auto;
+    min-height: 50px;
   }
 }

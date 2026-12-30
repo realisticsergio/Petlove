@@ -12,6 +12,11 @@
   color: var(--color-surface);
 }
 
+/* On /home the header sits inside the hero card, not on its edges. */
+.homeHeader .inner {
+  padding-inline: 40px;
+}
+
 .inner {
   display: flex;
   align-items: center;
@@ -54,12 +59,38 @@
     padding-block: 32px;
   }
 
+  .homeHeader {
+    padding-block: 57px;
+  }
+
+  .homeHeader .inner {
+    padding-inline: 64px;
+  }
+
   .account {
     display: block;
+  }
+
+  .burger {
+    width: 36px;
+    height: 36px;
+  }
+
+  .burger svg {
+    width: 36px;
+    height: 36px;
   }
 }
 
 @media screen and (min-width: 1280px) {
+  .homeHeader {
+    padding-block: 32px;
+  }
+
+  .homeHeader .inner {
+    padding-right: 48px;
+  }
+
   .inner {
     gap: 32px;
   }

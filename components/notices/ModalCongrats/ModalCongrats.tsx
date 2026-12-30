@@ -16,7 +16,12 @@ export default function ModalCongrats({
   onGoToProfile = onClose,
 }: ModalCongratsProps) {
   return (
-    <Modal isOpen={isOpen} onClose={onClose} ariaLabel="First favorite pet">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel="First favorite pet"
+      className={styles.modal}
+    >
       <div className={styles.wrapper}>
         <div className={styles.image} aria-hidden="true">
           🐈

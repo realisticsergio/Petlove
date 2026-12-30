@@ -58,6 +58,6 @@
   }
 
   .content {
-    max-width: 480px;
+    max-width: var(--modal-width, 480px);
   }
 }

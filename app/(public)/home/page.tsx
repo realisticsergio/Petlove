@@ -12,8 +12,8 @@ export default function HomePage() {
       <div className={`container ${styles.container}`}>
         <section className={styles.hero}>
           <h1 className={styles.title}>
-            Take good care of your{' '}
-            <span className={styles.accent}>small pets</span>
+            Take good <span className={styles.accent}>care</span> of your small
+            pets
           </h1>
 
           <p className={styles.description}>

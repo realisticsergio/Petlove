@@ -64,6 +64,7 @@ export default function Header() {
       <MobileMenu
         isOpen={isMenuOpen}
         isLoggedIn={isLoggedIn}
+        variant={isHomePage ? 'dark' : 'light'}
         onClose={closeMenu}
         onLogout={openLogoutModal}
       />

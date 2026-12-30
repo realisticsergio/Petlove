@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import Select from 'react-select';
+import Select, { components, type DropdownIndicatorProps } from 'react-select';
 import AsyncSelect from 'react-select/async';
 import toast from 'react-hot-toast';
 import Icon from '@/components/common/Icon/Icon';
@@ -50,6 +50,37 @@ const sortOptions: Array<{
   { value: 'expensive', label: 'Expensive' },
 ];
 
+function SearchIndicator(props: DropdownIndicatorProps<CityOption, false>) {
+  return (
+    <components.DropdownIndicator {...props}>
+      <Icon name="search" size={18} strokeWidth={1.5} />
+    </components.DropdownIndicator>
+  );
+}
+
+const locationComponents = { DropdownIndicator: SearchIndicator };
+
+function formatCityLabel(
+  { label }: CityOption,
+  { context, inputValue }: { context: string; inputValue: string },
+) {
+  const query = inputValue.trim();
+
+  if (
+    context !== 'menu' ||
+    !label.toLowerCase().startsWith(query.toLowerCase())
+  ) {
+    return label;
+  }
+
+  return (
+    <>
+      <span className={styles.match}>{label.slice(0, query.length)}</span>
+      {label.slice(query.length)}
+    </>
+  );
+}
+
 type FilterSelectProps<Value extends string> = {
   id: string;
   label: string;
@@ -76,7 +107,7 @@ function FilterSelect<Value extends string>({
     <Select
       instanceId={id}
       inputId={id}
-      className={styles.select}
+      className={`${styles.select} ${styles.dropdown}`}
       classNamePrefix="filter"
       aria-label={label}
       isSearchable={false}
@@ -85,6 +116,7 @@ function FilterSelect<Value extends string>({
       value={
         value ? selectOptions.find((option) => option.value === value) : null
       }
+      isOptionSelected={(option) => option.value === value}
       onChange={(option) => onChange(option?.value ?? '')}
     />
   );
@@ -207,6 +239,8 @@ export default function NoticesFilters({
           classNamePrefix="filter"
           aria-label="Location"
           value={values.location}
+          components={locationComponents}
+          formatOptionLabel={formatCityLabel}
           loadOptions={loadCityOptions}
           cacheOptions
           defaultOptions={false}
@@ -240,9 +274,18 @@ export default function NoticesFilters({
                 value={option.value}
                 checked={values.sort === option.value}
                 onChange={() => updateFilters('sort', option.value)}
+                onClick={() => {
+                  // A second click on the active option clears the sorting.
+                  if (values.sort === option.value) {
+                    updateFilters('sort', '');
+                  }
+                }}
               />
 
               {option.label}
+              {values.sort === option.value ? (
+                <Icon name="x" size={18} strokeWidth={1.5} />
+              ) : null}
             </label>
           ))}
         </div>

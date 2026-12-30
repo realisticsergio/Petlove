@@ -5,12 +5,13 @@ import Icon from '@/components/common/Icon/Icon';
 import AuthNav from '@/components/navigation/AuthNav/AuthNav';
 import Nav from '@/components/navigation/Nav/Nav';
 import UserNav from '@/components/navigation/UserNav/UserNav';
-import Logo from '@/components/common/Logo/Logo';
 import styles from './MobileMenu.module.css';
 
 type MobileMenuProps = {
   isOpen: boolean;
   isLoggedIn: boolean;
+  /** Text colour: light on the yellow panel, dark on the white one (/home). */
+  variant: 'dark' | 'light';
   onClose: () => void;
   onLogout: () => void;
 };
@@ -18,6 +19,7 @@ type MobileMenuProps = {
 export default function MobileMenu({
   isOpen,
   isLoggedIn,
+  variant,
   onClose,
   onLogout,
 }: MobileMenuProps) {
@@ -48,13 +50,11 @@ export default function MobileMenu({
   return (
     <div className={styles.backdrop} onClick={onClose}>
       <aside
-        className={styles.menu}
+        className={`${styles.menu} ${styles[variant]}`}
         aria-label="Мобільне меню"
         onClick={(event) => event.stopPropagation()}
       >
         <div className={styles.top}>
-          <Logo variant="light" onClick={onClose} />
-
           <button
             type="button"
             className={styles.close}
@@ -66,19 +66,19 @@ export default function MobileMenu({
         </div>
 
         <div className={styles.navigation}>
-          <Nav variant="light" mobile onNavigate={onClose} />
+          <Nav variant={variant} mobile onNavigate={onClose} />
         </div>
 
         <div className={styles.auth}>
           {isLoggedIn ? (
             <UserNav
-              variant="light"
+              variant={variant}
               mobile
               onLogout={onLogout}
               onNavigate={onClose}
             />
           ) : (
-            <AuthNav variant="light" mobile onNavigate={onClose} />
+            <AuthNav variant={variant} mobile onNavigate={onClose} />
           )}
         </div>
       </aside>

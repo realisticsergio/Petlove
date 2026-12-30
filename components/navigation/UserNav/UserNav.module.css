@@ -48,10 +48,27 @@
 
 .mobile .logout {
   width: 100%;
+  min-height: 42px;
+}
+
+.mobile.light .logout {
+  border-color: var(--color-surface);
 }
 
 @media screen and (min-width: 768px) {
   .userNav:not(.mobile) {
     display: flex;
+  }
+
+  .logout {
+    padding-inline: 35px;
+    font-size: 16px;
+    line-height: 1.25;
+    letter-spacing: -0.48px;
+  }
+
+  .mobile .logout {
+    width: auto;
+    min-height: 50px;
   }
 }

@@ -27,7 +27,7 @@
 }
 
 .accent {
-  color: var(--color-primary-light);
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .description {
@@ -54,18 +54,23 @@
 
 @media screen and (min-width: 768px) {
   .main {
-    padding-block: 16px 32px;
+    padding-block: 32px;
   }
 
   .hero {
-    min-height: 496px;
+    min-height: 476px;
     padding: 150px 32px 44px;
+  }
+
+  .hero,
+  .image {
+    border-radius: 60px;
   }
 
   .title {
     max-width: 640px;
     font-size: 80px;
-    letter-spacing: -2.4px;
+    letter-spacing: -3.2px;
   }
 
   .description {
@@ -79,6 +84,10 @@
 }
 
 @media screen and (min-width: 1280px) {
+  .main {
+    padding-top: 16px;
+  }
+
   .hero {
     min-height: 384px;
     flex-direction: row;

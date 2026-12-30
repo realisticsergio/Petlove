@@ -9,6 +9,8 @@ type ModalProps = {
   onClose: () => void;
   children: ReactNode;
   ariaLabel: string;
+  /** May set `--modal-width` to override the default width from 768px. */
+  className?: string;
 };
 
 export default function Modal({
@@ -16,6 +18,7 @@ export default function Modal({
   onClose,
   children,
   ariaLabel,
+  className = '',
 }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -44,7 +47,7 @@ export default function Modal({
   return (
     <dialog
       ref={dialogRef}
-      className={styles.dialog}
+      className={`${styles.dialog} ${className}`}
       aria-label={ariaLabel}
       onCancel={onClose}
       onClose={onClose}
